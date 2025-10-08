@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tambah Siswa | LateMate</title>
+
+  <style>
+    
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      width: 100%; height: 100%; font-family: 'Segoe UI', sans-serif;
+      background-color: #f2f4f8; color: #333; overflow-x: hidden;
+    }
+
+    
+    .header {
+      position: fixed; top: 0; left: 0; width: 100%;
+      background-color: #083A7D; color: white;
+      padding: 15px 20px;
+      display: flex; align-items: center; justify-content: space-between;
+      z-index: 1000;
+    }
+    .header .profile {
+      width: 50px; height: 50px; border-radius: 50%;
+      background-color: #ddd; margin-right: 15px;
+    }
+    .header-text h4 { font-size: 18px; font-weight: bold; }
+    .header-text p { font-size: 13px; opacity: 0.8; }
+    .menu-dots { font-size: 22px; cursor: pointer; user-select: none; z-index: 1200; }
+
+   
+    .sidebar {
+      position: fixed; top: 0; right: -280px; width: 280px; height: 100%;
+      background: #fff; box-shadow: -2px 0 10px rgba(0,0,0,0.2);
+      padding: 20px; transition: right 0.3s ease; z-index: 1100;
+    }
+    .sidebar.active { right: 0; }
+    .sidebar h3 {
+      margin-bottom: 20px; font-size: 20px; color: #083A7D;
+      border-bottom: 2px solid #083A7D; padding-bottom: 8px;
+    }
+    .sidebar a {
+      display: block; margin: 15px 0; font-size: 16px;
+      text-decoration: none; color: #333; transition: 0.2s;
+    }
+    .sidebar a:hover { color: #083A7D; font-weight: bold; }
+
+    
+    .overlay {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.4); opacity: 0; visibility: hidden;
+      transition: 0.3s; z-index: 1005;
+    }
+    .overlay.active { opacity: 1; visibility: visible; }
+
+   
+    .content { padding: 100px 20px 20px; display: flex; justify-content: center; }
+    .content h2 { font-size: 24px; color: #083A7D; margin-bottom: 20px; text-align: center; }
+
+   
+    .form-container {
+      background: white; padding: 25px; border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+      width: 100%; max-width: 600px;
+    }
+    .form-container h2 { margin-bottom: 20px; }
+
+    .form-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 15px;
+    }
+    .form-group { margin-bottom: 15px; display: flex; flex-direction: column; }
+    .form-group.full { grid-column: span 2; }
+
+    label { font-weight: bold; margin-bottom: 6px; font-size: 14px; }
+    input, select, textarea {
+      padding: 12px; border: 1px solid #ccc;
+      border-radius: 8px; font-size: 14px;
+      transition: 0.2s;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none; border-color: #083A7D; box-shadow: 0 0 4px rgba(8,58,125,0.4);
+    }
+    textarea { resize: vertical; }
+
+    .btn-submit {
+      background: #083A7D; color: white; border: none;
+      padding: 14px; border-radius: 8px;
+      cursor: pointer; font-weight: bold; font-size: 15px;
+      transition: 0.3s; width: 100%; margin-top: 10px;
+    }
+    .btn-submit:hover { background: #1565c0; }
+  </style>
+</head>
+<body>
+
+  <div id="overlay" class="overlay" onclick="toggleSidebar()"></div>
+  <div id="sidebar" class="sidebar">
+    <h3>Menu</h3>
+     <a href="index.html">Dashboard</a>
+    <a href="tambahsiswa.html">Tambah Siswa</a>
+    <a href="datasiswa.html">Data Siswa</a>
+    <a href="presentase.html">Presentase</a>
+    <a href="logout.html">Logout</a>
+  </div>
+
+
+  <div class="header">
+    <div style="display:flex;align-items:center;">
+      <div class="profile"></div>
+      <div class="header-text">
+        <h4>Tambah Data Siswa</h4>
+        <p>Petugas Kesiswaan</p>
+      </div>
+    </div>
+    <span class="menu-dots" onclick="toggleSidebar()">⋮</span>
+  </div>
+
+  
+  <div class="content">
+    <div class="form-container">
+      <h2>Form Tambah Siswa</h2>
+      <form action="proses_tambahsiswa.php" method="post">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="nis">NIS</label>
+            <input type="text" id="nis" name="nis" placeholder="Masukkan NIS" required>
+          </div>
+          <div class="form-group">
+            <label for="nama">Nama Siswa</label>
+            <input type="text" id="nama" name="nama" placeholder="Masukkan Nama Siswa" required>
+          </div>
+          <div class="form-group">
+            <label for="kelas">Kelas</label>
+            <select id="kelas" name="kelas" required>
+              <option value="">-- Pilih Kelas --</option>
+              <option value="X IPA 1">X IPA 1</option>
+              <option value="X IPA 2">X IPA 2</option>
+              <option value="X IPA 3">X IPA 3</option>
+              <option value="X IPS 1">X IPS 1</option>
+              <option value="XI IPA 1">XI IPA 1</option>
+              <option value="XI IPS 1">XI IPS 1</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="jurusan">Jurusan</label>
+            <input type="text" id="jurusan" name="jurusan" placeholder="Masukkan Jurusan">
+          </div>
+          <div class="form-group full">
+            <label for="alamat">Alamat</label>
+            <textarea id="alamat" name="alamat" rows="3" placeholder="Masukkan Alamat"></textarea>
+          </div>
+        </div>
+        <button type="submit" class="btn-submit">➕ Simpan Siswa</button>
+      </form>
+    </div>
+  </div>
+
+  
+  <script>
+    function toggleSidebar() {
+      const sidebar = document.getElementById("sidebar");
+      const overlay = document.getElementById("overlay");
+      sidebar.classList.toggle("active");
+      overlay.classList.toggle("active");
+    }
+  </script>
+</body>
+</html>
